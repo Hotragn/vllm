@@ -269,7 +269,17 @@
 # _get_max_video_frames), #69098 (get_hf_processor_kwargs beside ours).
 # Rows 1-2: BEFORE on upstream main must go red; AFTER whole file green.
 # Rows 3-4: upstream's own new ERNIE/GLM-5-Next files must stay green on the merge.
-test/54527-merge-nov | tests/models/multimodal/processing/test_transformers_image.py | vllm/model_executor/models/transformers/multimodal.py | scoped_images_kwargs_reach_the_profiled_token_budget or scoped_images_kwargs_reach_the_patch_count | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
-test/54527-merge-nov | tests/models/multimodal/processing/test_glm4_1v.py | vllm/model_executor/models/glm4_1v.py | leak or size_bound_follows_the_modality_being_sized | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
-test/54527-merge-nov | tests/models/multimodal/processing/test_ernie45_vl.py | vllm/model_executor/models/ernie45_vl.py | pixel | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
-test/54527-merge-nov | tests/models/multimodal/processing/test_glm5next.py | vllm/models/glm5next/common/multimodal.py | video | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
+# RAN (run 47586699636): BEFORE 2 passed (upstream #70140 already fixed this); AFTER 15p/2f (gated gemma-3 401s)
+# test/54527-merge-nov | tests/models/multimodal/processing/test_transformers_image.py | vllm/model_executor/models/transformers/multimodal.py | scoped_images_kwargs_reach_the_profiled_token_budget or scoped_images_kwargs_reach_the_patch_count | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
+# RAN (run 47586699636): BEFORE 2 failed (bug present on main); AFTER 39p/3f -- 3x test_get_max_video_frames_matches_glm_resize, cause under check
+# test/54527-merge-nov | tests/models/multimodal/processing/test_glm4_1v.py | vllm/model_executor/models/glm4_1v.py | leak or size_bound_follows_the_modality_being_sized | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
+# RAN (run 47586699636): AFTER 3 passed
+# test/54527-merge-nov | tests/models/multimodal/processing/test_ernie45_vl.py | vllm/model_executor/models/ernie45_vl.py | pixel | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
+# RAN (run 47586699636): AFTER 7p/2f test_rust_engine_encoder_profile_builds_dummies[image,video]; [video] also fails on main
+# test/54527-merge-nov | tests/models/multimodal/processing/test_glm5next.py | vllm/models/glm5next/common/multimodal.py | video | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
+
+# ACTIVE 2026-12-06 -- do upstream's own GLM tests fail on upstream main in this
+# runner too? The merge differs from main in _get_max_video_frames only by
+# modality="video", which the Mock ignores. BEFORE here = upstream main.
+test/54527-merge-nov | tests/models/multimodal/processing/test_glm4_1v.py | vllm/model_executor/models/glm4_1v.py | glm_resize | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
+test/54527-merge-nov | tests/models/multimodal/processing/test_glm5next.py | vllm/models/glm5next/common/multimodal.py | rust_engine_encoder_profile | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
