@@ -281,5 +281,11 @@
 # ACTIVE 2026-12-06 -- do upstream's own GLM tests fail on upstream main in this
 # runner too? The merge differs from main in _get_max_video_frames only by
 # modality="video", which the Mock ignores. BEFORE here = upstream main.
-test/54527-merge-nov | tests/models/multimodal/processing/test_glm4_1v.py | vllm/model_executor/models/glm4_1v.py | glm_resize | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
-test/54527-merge-nov | tests/models/multimodal/processing/test_glm5next.py | vllm/models/glm5next/common/multimodal.py | rust_engine_encoder_profile | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
+# test/54527-merge-nov | tests/models/multimodal/processing/test_glm4_1v.py | vllm/model_executor/models/glm4_1v.py | glm_resize | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
+# test/54527-merge-nov | tests/models/multimodal/processing/test_glm5next.py | vllm/models/glm5next/common/multimodal.py | rust_engine_encoder_profile | - | ca91696c6bf8e61c2b58723a3bc383eb60d9ec7f
+
+# 2026-12-23: re-run both PRs after merging upstream main 455d576cdd (conflicts
+# with #74273 for #57717; #74551 + test-file union for #54527). Scratch branches.
+test/dyn-fps-1223 | tests/multimodal/test_video.py | vllm/multimodal/video.py | TestDynamicVideoBackendFpsCap | tests/multimodal/test_video.py | main
+test/mm-kwargs-1223 | tests/models/multimodal/processing/test_glm4_1v.py | vllm/model_executor/models/glm4_1v.py | leak_into_image_budget or follows_the_modality | tests/models/multimodal/processing/test_glm4_1v.py | main
+test/mm-kwargs-1223 | tests/models/multimodal/processing/test_transformers_image.py | vllm/model_executor/models/transformers/multimodal.py | scoped_images_kwargs | tests/models/multimodal/processing/test_transformers_image.py | main
